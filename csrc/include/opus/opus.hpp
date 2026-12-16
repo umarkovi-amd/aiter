@@ -1750,7 +1750,7 @@ OPUS_D constexpr auto buffer_default_config() {
 #elif defined(__gfx103__)
     return 0x31014000;
 // gfx1200/gfx1201 (Navi 44/48) listed explicitly -- __gfx11__/__gfx12__ are typos (clang predefines only uppercase __GFX11__/__GFX12__), so without this gfx1200/gfx1201 fall into the 0xffffffff sentinel and make_gmem<> stores silently drop.
-#elif defined(__gfx11__) || defined(__gfx12__) || defined(__gfx1250__) || defined(__gfx1250_strict__) || defined(__gfx1201__) || defined(__gfx1200__)
+#elif defined(__gfx11__) || defined(__gfx12__) || defined(__gfx1170__) || defined(__gfx1171__) || defined(__gfx1200__) || defined(__gfx1201__) || defined(__gfx1250__) || defined(__gfx1250_strict__)
     return 0x31004000;
 #else
     return 0xffffffff;
