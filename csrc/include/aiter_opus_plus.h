@@ -50,8 +50,9 @@ OPUS_D decltype(auto) fp32_to_fp8_scaled_x2(const S& s, float inverted_scale)
     constexpr float hi = 448.0f, lo = -448.0f;
 #endif
     float a = tmp[0], b = tmp[1];
-#if defined(__gfx942__) || defined(__gfx950__) || defined(__gfx1200__) || \
-    defined(__gfx1201__) || defined(__gfx1250__) || defined(__gfx1250_strict__)
+#if defined(__gfx942__) || defined(__gfx950__) || defined(__gfx1170__) || \
+    defined(__gfx1171__) || defined(__gfx1200__) || defined(__gfx1201__) || \
+    defined(__gfx1250__) || defined(__gfx1250_strict__)
     int w;
     asm volatile("v_med3_f32 %1, %1, %3, %4\n"
                  "v_med3_f32 %2, %2, %3, %4\n"
@@ -82,8 +83,9 @@ OPUS_D fp8x2_t fp32_to_fp8_div_x2_noclamp(fp32x2_t s, int div_exponent)
 {
     const float a = __builtin_amdgcn_ldexpf(s[0], div_exponent);
     const float b = __builtin_amdgcn_ldexpf(s[1], div_exponent);
-#if defined(__gfx942__) || defined(__gfx950__) || defined(__gfx1200__) || \
-    defined(__gfx1201__) || defined(__gfx1250__) || defined(__gfx1250_strict__)
+#if defined(__gfx942__) || defined(__gfx950__) || defined(__gfx1170__) || \
+    defined(__gfx1171__) || defined(__gfx1200__) || defined(__gfx1201__) || \
+    defined(__gfx1250__) || defined(__gfx1250_strict__)
     int w;
     asm volatile("v_cvt_pk_fp8_f32 %0, %1, %2" : "=v"(w) : "v"(a), "v"(b));
     return __builtin_bit_cast(fp8x2_t, static_cast<int16_t>(w));
@@ -136,8 +138,9 @@ OPUS_D decltype(auto) fp32_to_bf8_scaled_x2(const S& s, float inverted_scale)
     fp32x2_t tmp       = pk_mul_f32(s, fp32x2_t{inverted_scale, inverted_scale});
     constexpr float hi = 57344.0f, lo = -57344.0f;
     float a = tmp[0], b = tmp[1];
-#if defined(__gfx942__) || defined(__gfx950__) || defined(__gfx1200__) || \
-    defined(__gfx1201__) || defined(__gfx1250__) || defined(__gfx1250_strict__)
+#if defined(__gfx942__) || defined(__gfx950__) || defined(__gfx1170__) || \
+    defined(__gfx1171__) || defined(__gfx1200__) || defined(__gfx1201__) || \
+    defined(__gfx1250__) || defined(__gfx1250_strict__)
     int w;
     asm volatile("v_med3_f32 %1, %1, %3, %4\n"
                  "v_med3_f32 %2, %2, %3, %4\n"

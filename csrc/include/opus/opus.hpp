@@ -1236,7 +1236,7 @@ OPUS_D constexpr auto fp32_to_bf16(const fp32_t& x, number<rm> = {}) {
 // Template constexpr (packed variants, OPUS_CAST_DEFINE) survives because the check is deferred to instantiation.
 // TODO: we may remove constexpr from cast in the future
 OPUS_D auto fp32_to_fp8(const fp32_t& x) {
-#if defined(__HIP_DEVICE_COMPILE__) && !(defined(__gfx942__) || defined(__gfx950__) || defined(__gfx1200__) || defined(__gfx1201__) || defined(__gfx1250__) || defined(__gfx1250_strict__))
+#if defined(__HIP_DEVICE_COMPILE__) && !(defined(__gfx942__) || defined(__gfx950__) || defined(__gfx1170__) || defined(__gfx1171__) || defined(__gfx1200__) || defined(__gfx1201__) || defined(__gfx1250__) || defined(__gfx1250_strict__))
     // RDNA3/3.5 (gfx1100/gfx115x) lack fp8-conversion-insts; compile-only stub so headers build. BF16 code paths never invoke fp8 conversion.
     (void)x; return __builtin_bit_cast(fp8_t, static_cast<signed char>(0));
 #else
@@ -1245,7 +1245,7 @@ OPUS_D auto fp32_to_fp8(const fp32_t& x) {
 #endif
 }
 OPUS_D auto fp8_to_fp32(const fp8_t& x) {
-#if defined(__HIP_DEVICE_COMPILE__) && !(defined(__gfx942__) || defined(__gfx950__) || defined(__gfx1200__) || defined(__gfx1201__) || defined(__gfx1250__) || defined(__gfx1250_strict__))
+#if defined(__HIP_DEVICE_COMPILE__) && !(defined(__gfx942__) || defined(__gfx950__) || defined(__gfx1170__) || defined(__gfx1171__) || defined(__gfx1200__) || defined(__gfx1201__) || defined(__gfx1250__) || defined(__gfx1250_strict__))
     (void)x; return fp32_t(0.0f);
 #else
     int w = static_cast<int>(__builtin_bit_cast(unsigned char, x));
