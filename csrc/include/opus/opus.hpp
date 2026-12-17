@@ -1215,7 +1215,7 @@ OPUS_D constexpr unsigned short fp32_to_bf16_rtn_fast_raw(float f)
     const unsigned int result  = ((bits & 0x7fffffffu) > 0x7f800000u) ? 0x7fff0000u : rounded;
     return static_cast<unsigned short>(result >> 16);
 }
-#if (defined(__gfx950__) || defined(__gfx1250__) || defined(__gfx1250_strict__) || defined(__gfx1201__) || defined(__gfx1200__)) && __clang_major__ >= 20
+#if (defined(__gfx950__) || defined(__gfx1170__) || defined(__gfx1171__) || defined(__gfx1200__) || defined(__gfx1201__) || defined(__gfx1250__) || defined(__gfx1250_strict__)) && __clang_major__ >= 20
 template<index_t rm = OPUS_FP32_to_BF16_DEFAULT> // gfx950/gfx1250/gfx12 has instruction conversion, leave 'rm' here for compatiblity
 OPUS_D constexpr auto fp32_to_bf16(const fp32_t& x, number<rm> = {}) { return static_cast<bf16_t>(x); }
 #else
